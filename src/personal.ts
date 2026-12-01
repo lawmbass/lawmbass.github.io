@@ -107,6 +107,24 @@ export const personalProjects: PersonalProject[] = [
     live: 'https://drones.sleepysquid.com',
   },
   {
+    id: 'spaces-listener',
+    name: 'Spaces Listener',
+    kind: 'Private tool · audio capture and clips',
+    oneLiner:
+      'A private tool that watches X accounts I follow, records their live Spaces, and cuts each person’s speaking turns into short clips I can review.',
+    // Checked against lawmbass/spaces-listener main (e7769c7) on Dec 1, 2026:
+    // - worker/src: discovery, ffmpeg recording of the guest audio stream, trim, retention.ts (MAX_RETENTION_DAYS = 30)
+    // - worker/voice/diarize.py: local speaker matching (resemblyzer, CPU only, no paid API)
+    // - app/(private): Supabase sign-in, creators, recordings; migrations grant the browser no access to voice data
+    // Sign-in only, so there is no live link and no code link.
+    highlights: [
+      'A Node worker finds live Spaces for the accounts I follow, records the audio with ffmpeg, and trims clips.',
+      'Speaker matching runs locally in Python on a CPU, with no paid API, and turns each person’s turns into clips.',
+      'A Next.js app behind sign-in lists recordings and clips. Row-level security keeps each user’s data private, and recordings are deleted after at most 30 days.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase/PostgreSQL', 'Node.js', 'Python'],
+  },
+  {
     id: 'sleepysquid',
     name: 'SleepySquid',
     kind: 'Company site · shared sign-in',
