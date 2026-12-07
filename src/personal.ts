@@ -48,20 +48,20 @@ export const personalProjects: PersonalProject[] = [
     name: 'Pacing for the Cure',
     kind: 'Nonprofit site rebuild · fundraising',
     oneLiner:
-      'A rebuild of the website for Pacing for the Cure, a harness-racing charity that helps people living with multiple sclerosis pay for scooters, wheelchairs, and treatment copays. The old WordPress site moved to Next.js with its posts and URLs kept.',
+      'A rebuild of the website for Pacing for the Cure, a harness-racing charity that helps people living with multiple sclerosis (MS), ALS, cerebral palsy, Parkinson\'s disease and rheumatoid arthritis get scooters, wheelchairs, lift chairs, and help with treatment copays. The old WordPress site moved to Next.js with its posts and URLs kept.',
     // Checked against lawmbass/pacing-for-the-cure main (3d5421b) on Oct 29, 2026:
     // - content/funds.ts: three active funds; lib/donate/designation-search.ts + components/form/DesignationCombobox.tsx
     // - app/api/donate + lib/donate/checkout.ts: Stripe Checkout, test mode unless DONATIONS_LIVE (unset)
     // - lib/donate/receipt.ts + content/sponsorships.ts: fair market value and deductible amount; receipts via Resend
     // - app/admin/*, lib/admin/*: magic-link sign-in, admin/viewer roles; lib/crypto.ts: AES-256-GCM application fields
-    // Not live on pacingforthecure.org yet (DNS not moved), so the link is the Vercel deployment.
+    // Live at https://pacingforthecure.org as of Dec 7, 2026. Donations stay in Stripe test mode unless DONATIONS_LIVE is set.
     highlights: [
       'Donations to three funds through Stripe Checkout, with a searchable fund picker.',
       'Sponsorship packages with emailed receipts that state the fair market value of the benefits and the tax-deductible amount.',
       'Admin dashboard with magic-link sign-in and admin/viewer roles for gifts, sponsors, and aid applications; sensitive application fields are encrypted with AES-256-GCM.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase/PostgreSQL', 'Stripe'],
-    live: 'https://pacing-for-the-cure.vercel.app',
+    live: 'https://pacingforthecure.org',
   },
   {
     id: 'temp-tattoos',
@@ -69,14 +69,17 @@ export const personalProjects: PersonalProject[] = [
     kind: 'Custom temporary tattoo shop',
     oneLiner:
       'Custom temporary tattoos for bachelorette parties, weddings, and events.',
-    // https://inkedsquid.com returned HTTP 200 on Nov 15, 2026.
-    // The AI studio is owner-only. Stripe checkout is not live yet, so this card does not describe a cart.
+    // https://inkedsquid.com returned HTTP 200. Rechecked Dec 7, 2026: the public shop is open.
+    // Shoppers start an order (12-Pack $59, 24-Pack $99, or an event kit $399), describe an idea or pick a design
+    // (including in the customer studio), and approve it at Stripe Checkout.
+    // A separate private fulfillment studio stays owner-only at /admin/studio.
+    // Migrated from Convex and Clerk to Supabase (Postgres with row-level security, Auth, and Storage).
     highlights: [
-      'A private AI design and print studio, owner-only with Google sign-in, checks a server-side allow list before any image generation. It creates designs and exports print-ready 300 DPI PNG and PDF sheets at 2 to 4 inch sizes.',
-      'Migrated from Convex and Clerk to Supabase (Postgres with row-level security, Auth, and Storage), with the existing designs imported.',
-      'Stripe checkout is in progress.',
+      'Shoppers start an order on the public shop: a 12-Pack is $59, a 24-Pack is $99, or an event kit is $399. They describe an idea or pick a design, including in the customer studio, and approve it at Stripe Checkout.',
+      'A separate private fulfillment studio stays owner-only at /admin/studio. The app was migrated from Convex and Clerk to Supabase (Postgres with row-level security, Auth, and Storage).',
+      'US shipping is $4.99, free on orders of $50 or more, with tracking. After checkout there is a 1-hour window to change or cancel, and customer cancels are refunded in Stripe.',
     ],
-    stack: ['React', 'TypeScript', 'Vite', 'Supabase/PostgreSQL', 'Vercel Functions'],
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase/PostgreSQL', 'Stripe'],
     live: 'https://inkedsquid.com',
   },
   {
@@ -84,7 +87,7 @@ export const personalProjects: PersonalProject[] = [
     name: 'SleepySquid AI',
     kind: 'Service site + client portal · small business',
     oneLiner:
-      'Done-for-you office automation for trades, real estate agents, and property managers in DC, Maryland, and Virginia, with a client portal that reports what the automations did.',
+      'Done-for-you office automation for trades, real estate agents, property managers, salons, and small nonprofits, based in Maryland and working with teams anywhere, with a client portal that reports what the automations did.',
     highlights: [
       'Automation bots post run reports to a single ingest endpoint; client keys are stored only as SHA-256 hashes.',
       'Clients sign in to one shared portal at sleepysquid.com/dashboard to see reports and export them as PDF.',
@@ -111,7 +114,7 @@ export const personalProjects: PersonalProject[] = [
     name: 'Spaces Listener',
     kind: 'Private tool · audio capture and clips',
     oneLiner:
-      'A private tool that watches X accounts I follow, records their live Spaces, and cuts each person’s speaking turns into short clips I can review.',
+      'A private tool that watches X accounts I follow, records their live Spaces, and cuts each person’s speaking turns into short clip videos I can review.',
     // Checked against lawmbass/spaces-listener main (e7769c7) on Dec 1, 2026:
     // - worker/src: discovery, ffmpeg recording of the guest audio stream, trim, retention.ts (MAX_RETENTION_DAYS = 30)
     // - worker/voice/diarize.py: local speaker matching (resemblyzer, CPU only, no paid API)
@@ -121,6 +124,7 @@ export const personalProjects: PersonalProject[] = [
       'A Node worker finds live Spaces for the accounts I follow, records the audio with ffmpeg, and trims clips.',
       'Speaker matching runs locally in Python on a CPU, with no paid API, and turns each person’s turns into clips.',
       'A Next.js app behind sign-in lists recordings and clips. Row-level security keeps each user’s data private, and recordings are deleted after at most 30 days.',
+      'Each clip can include a video, a transcript, and a link back to the Space. I can trim clips in the app, and a share sheet prepares a quote and the clip video for X; I press Post in X myself.',
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase/PostgreSQL', 'Node.js', 'Python'],
   },
