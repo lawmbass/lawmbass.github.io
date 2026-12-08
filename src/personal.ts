@@ -129,6 +129,21 @@ export const personalProjects: PersonalProject[] = [
     stack: ['Next.js', 'TypeScript', 'Supabase/PostgreSQL', 'Node.js', 'Python'],
   },
   {
+    id: 'doing-life-with-you',
+    name: 'Doing Life With You',
+    kind: 'Personal story site',
+    oneLiner:
+      'A personal story site. The travel page is a globe you can drag, zoom, and tap, and the home page plays a globe that only animates.',
+    // https://doinglifewithyou.com and /travel returned HTTP 200 on Dec 8, 2026.
+    // Next.js on Vercel. The travel page says "Drag to turn the globe" and lists places with posts and videos.
+    highlights: [
+      'The travel globe is a d3-geo orthographic projection: drag to rotate it, zoom, tap a place to open a bottom sheet, and follow an animated plane flying between destinations.',
+      'The home page shows an animation-only globe.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'd3-geo', 'Vercel'],
+    live: 'https://doinglifewithyou.com',
+  },
+  {
     id: 'sleepysquid',
     name: 'SleepySquid',
     kind: 'Company site · shared sign-in',

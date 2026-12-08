@@ -41,14 +41,17 @@ const SKILL_GROUPS = [
   ['Backend & data', ['Node.js', 'Express', 'MongoDB', 'Prisma', 'Elasticsearch', 'Python']],
   ['Testing & delivery', ['Cypress', 'Docker', 'CI/CD', 'Git']],
 ]
-const LIVE = [
+const SIDE = [
   ['rampnest', 'Rampnest', 'https://rampnest.com'],
-  ['pacing-for-the-cure', 'Pacing for the Cure', 'https://pacing-for-the-cure.vercel.app'],
+  ['pacing-for-the-cure', 'Pacing for the Cure', 'https://pacingforthecure.org'],
   ['temp-tattoos', 'InkedSquid', 'https://inkedsquid.com'],
   ['sleepysquid-ai', 'SleepySquid AI', 'https://ai.sleepysquid.com'],
   ['sleepysquid-drones', 'SleepySquid Drones', 'https://drones.sleepysquid.com'],
+  ['spaces-listener', 'Spaces Listener', null],
+  ['doing-life-with-you', 'Doing Life With You', 'https://doinglifewithyou.com'],
   ['sleepysquid', 'SleepySquid', 'https://sleepysquid.com'],
 ]
+const LIVE = SIDE.filter((row) => row[2])
 const WORK_TITLES = [
   'Planning and reporting UIs, end to end',
   'Budget optimizer, brought into the UI',
@@ -383,9 +386,9 @@ async function sideOpen(session) {
 async function sideOrder({ page, base }) {
   await openSection(page, base, 'Projects', '#side-projects', '#side-title', SIDE_H2)
   const ids = await page.locator('#side-projects h3').evaluateAll((heads) => heads.map((head) => head.id))
-  const expected = LIVE.map(([id]) => `pp-${id}-t`)
+  const expected = SIDE.map(([id]) => `pp-${id}-t`)
   check('side projects stay in source order', JSON.stringify(ids) === JSON.stringify(expected), ids.join(','))
-  for (const [, name] of LIVE) check(`heading ${name}`, await page.locator('#side-projects').getByRole('heading', { name, exact: true }).count() === 1)
+  for (const [, name] of SIDE) check(`heading ${name}`, await page.locator('#side-projects').getByRole('heading', { name, exact: true }).count() === 1)
   check('Rampnest hook', (await page.locator('#side-projects').innerText()).includes('Know what every load is worth before you take it.'))
   const rampnestBullets = await page.locator('article', { has: page.locator('#pp-rampnest-t') }).locator('.card-points li').count()
   check('Rampnest shows its four highlights', rampnestBullets === 4, String(rampnestBullets))
@@ -394,7 +397,7 @@ async function sideOrder({ page, base }) {
 async function sideLinks({ page, base }) {
   await openSection(page, base, 'Projects', '#side-projects', '#side-title', SIDE_H2)
   const links = page.locator('#side-projects a.pp-link-live')
-  check('six live-site links', await links.count() === 6)
+  check(`${LIVE.length} live-site links`, await links.count() === LIVE.length, String(await links.count()))
   for (const [id, name, href] of LIVE) {
     const link = page.locator('article', { has: page.locator(`#pp-${id}-t`) }).getByRole('link', { name: /Live site/ })
     check(`${name} href`, (await link.getAttribute('href')) === href, (await link.getAttribute('href')) || '')
@@ -406,7 +409,7 @@ async function sideLinks({ page, base }) {
   }
   check('no Code link', await page.getByRole('link', { name: /^Code\b/ }).count() === 0)
   const hrefs = await page.locator('a').evaluateAll((els) => els.map((el) => el.getAttribute('href') || ''))
-  check('no GitHub repo links', hrefs.every((href) => !href.includes('github.com/lawmbass')))
+  check('no GitHub repo links', hrefs.every((href) => !href.includes('github.com/lawmbass/')))
   const height = Math.min(...await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height)))
   check('Live site tap targets are at least 44px', height >= 44, String(height))
   const region = await page.locator('#side-projects').innerText()
