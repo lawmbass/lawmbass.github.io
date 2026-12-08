@@ -40,6 +40,6 @@ Each feature file starts with an H1 and one paragraph, then four H2 sections in 
 
 - [Hero](./hero.md) covers the first screen, the primary navigation, skip link, resume PDF, phone width, and reduced motion.
 - [Client work](./client-work.md) covers the four Booz Allen cards and the one-liners.
-- [Side projects](./side-projects.md) covers the six products and their live-site links, without opening those sites.
+- [Side projects](./side-projects.md) covers the eight products and their live-site links, without opening those sites.
 - [Experience and skills](./experience-and-skills.md) covers the timeline, education, training, and the 14-skill toolkit.
 - [Contact](./contact.md) covers the contact region, the mailto links, and copying the email address.
