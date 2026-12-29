@@ -119,7 +119,7 @@ export const personalProjects: PersonalProject[] = [
     // - worker/src: discovery, ffmpeg recording of the guest audio stream, trim, retention.ts (MAX_RETENTION_DAYS = 30)
     // - worker/voice/diarize.py: local speaker matching (resemblyzer, CPU only, no paid API)
     // - app/(private): Supabase sign-in, creators, recordings; migrations grant the browser no access to voice data
-    // Sign-in only, so there is no live link and no code link.
+    // https://spaces.sleepysquid.com returned HTTP 200. The app is sign-in only; no code link.
     highlights: [
       'A Node worker finds live Spaces for the accounts I follow, records the audio with ffmpeg, and trims clips.',
       'Speaker matching runs locally in Python on a CPU, with no paid API, and turns each person’s turns into clips.',
@@ -127,6 +127,7 @@ export const personalProjects: PersonalProject[] = [
       'Each clip can include a video, a transcript, and a link back to the Space. I can trim clips in the app, and a share sheet prepares a quote and the clip video for X; I press Post in X myself.',
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase/PostgreSQL', 'Node.js', 'Python'],
+    live: 'https://spaces.sleepysquid.com',
   },
   {
     id: 'doing-life-with-you',
