@@ -18,6 +18,23 @@ export type PersonalProject = {
   featured?: boolean
 }
 
+/** Desktop home-page previews. Files live in public/shots/{id}.webp and are matched by project id. */
+export type ProjectShot = {
+  src: string
+  width: number
+  height: number
+  alt: string
+}
+
+export function projectShot(p: PersonalProject): ProjectShot {
+  return {
+    src: `./shots/${p.id}.webp`,
+    width: 1280,
+    height: p.id === 'spaces-listener' ? 714 : 800,
+    alt: `${p.name} home page on desktop`,
+  }
+}
+
 export const sideProjectsIntro = 'Products I build on my own time. Most of the code is private; live sites are linked.'
 
 export const personalProjects: PersonalProject[] = [
