@@ -30,16 +30,26 @@ export default function PersonalProjects() {
               style={{ '--i': i % 2 } as CSSProperties}
             >
               <article aria-labelledby={`pp-${p.id}-t`}>
-                <div className="pp-shot">
-                  <img
-                    src={shot.src}
-                    width={shot.width}
-                    height={shot.height}
-                    alt={shot.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                {shot && (
+                  <div className="pp-shot">
+                    <picture>
+                      <source
+                        media="(max-width: 720px)"
+                        srcSet={shot.phoneSrc}
+                        width={shot.phoneWidth}
+                        height={shot.phoneHeight}
+                      />
+                      <img
+                        src={shot.desktopSrc}
+                        width={1280}
+                        height={800}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                )}
                 <div className="card-top">
                   <span className="pp-mark" aria-hidden="true">
                     {p.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}

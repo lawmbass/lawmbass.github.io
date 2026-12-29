@@ -18,20 +18,34 @@ export type PersonalProject = {
   featured?: boolean
 }
 
-/** Desktop home-page previews. Files live in public/shots/{id}.webp and are matched by project id. */
+/** Home-page previews. Files live in public/shots/{id}-desktop.webp and {id}-phone.webp. */
 export type ProjectShot = {
-  src: string
-  width: number
-  height: number
+  desktopSrc: string
+  phoneSrc: string
+  phoneWidth: number
+  phoneHeight: number
   alt: string
 }
 
-export function projectShot(p: PersonalProject): ProjectShot {
+const SHOT_IDS = new Set([
+  'rampnest',
+  'pacing-for-the-cure',
+  'temp-tattoos',
+  'sleepysquid-ai',
+  'sleepysquid-drones',
+  'spaces-listener',
+  'doing-life-with-you',
+  'sleepysquid',
+])
+
+export function projectShot(p: PersonalProject): ProjectShot | null {
+  if (!SHOT_IDS.has(p.id)) return null
   return {
-    src: `./shots/${p.id}.webp`,
-    width: 1280,
-    height: p.id === 'spaces-listener' ? 714 : 800,
-    alt: `${p.name} home page on desktop`,
+    desktopSrc: `./shots/${p.id}-desktop.webp`,
+    phoneSrc: `./shots/${p.id}-phone.webp`,
+    phoneWidth: 780,
+    phoneHeight: 976,
+    alt: `${p.name} home page`,
   }
 }
 
