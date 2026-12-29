@@ -1,5 +1,18 @@
 /* ---------- Personal projects ("Things I've built") ---------- */
 .pp-featured { grid-column: 1 / -1; }
+.pp-card article { overflow: hidden; }
+.pp-card article:has(.pp-shot) { padding-top: 0; }
+
+.pp-shot {
+  margin: 0 -1.7rem 1.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-2);
+  background: #0b0b14;
+}
+.pp-shot picture,
+.pp-shot img { display: block; width: 100%; height: 100%; }
+.pp-shot img { object-fit: cover; object-position: top center; }
 .pp-featured article {
   background:
     radial-gradient(600px circle at var(--mx) var(--my), rgba(124,243,214,0.09), transparent 45%),
@@ -36,6 +49,34 @@
 .pp-link:hover span[aria-hidden] { transform: translate(2px, -2px); }
 
 @media (max-width: 980px) {
+  .pp-featured .card-points { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+@media (max-width: 720px) {
+  .pp-shot {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    margin-bottom: 1.25rem;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (min-width: 981px) {
+  .pp-featured article:has(.pp-shot) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: 2.5rem;
+    align-content: start;
+    padding-top: 1.7rem;
+  }
+  .pp-featured article > :not(.pp-shot) { grid-column: 1; }
+  .pp-featured .pp-shot {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: center;
+    margin: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+  }
   .pp-featured .card-points { grid-template-columns: 1fr; gap: 0.5rem; }
 }
 @media (max-width: 400px) {
