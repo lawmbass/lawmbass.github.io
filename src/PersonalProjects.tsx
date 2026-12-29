@@ -30,11 +30,23 @@ export default function PersonalProjects() {
               style={{ '--i': i % 2 } as CSSProperties}
             >
               <article aria-labelledby={`pp-${p.id}-t`}>
+                <div className="card-top">
+                  <span className="pp-mark" aria-hidden="true">
+                    {p.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}
+                  </span>
+                  <p className="card-ctx">{p.kind}</p>
+                  {p.live && (
+                    <span className="pp-status">
+                      <span className="pp-dot" aria-hidden="true" /> Live
+                    </span>
+                  )}
+                </div>
+                <h3 id={`pp-${p.id}-t`}>{p.name}</h3>
                 {shot && (
                   <div className="pp-shot">
                     <picture>
                       <source
-                        media="(max-width: 720px)"
+                        media="(max-width: 599px)"
                         srcSet={shot.phoneSrc}
                         width={shot.phoneWidth}
                         height={shot.phoneHeight}
@@ -50,18 +62,6 @@ export default function PersonalProjects() {
                     </picture>
                   </div>
                 )}
-                <div className="card-top">
-                  <span className="pp-mark" aria-hidden="true">
-                    {p.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase()}
-                  </span>
-                  <p className="card-ctx">{p.kind}</p>
-                  {p.live && (
-                    <span className="pp-status">
-                      <span className="pp-dot" aria-hidden="true" /> Live
-                    </span>
-                  )}
-                </div>
-                <h3 id={`pp-${p.id}-t`}>{p.name}</h3>
                 {p.hook && <p className="pp-hook">{p.hook}</p>}
                 <p className="card-sum">{p.oneLiner}</p>
                 <ul className="card-points">
