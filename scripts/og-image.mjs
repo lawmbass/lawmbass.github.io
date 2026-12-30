@@ -38,7 +38,7 @@ h1 { margin-top: 44px; font: 700 128px/0.95 SG, sans-serif; letter-spacing: -0.0
   <p class="eyebrow"><span class="dot"></span>React · TypeScript · Node</p>
   <h1>Lawrence <span class="grad">M. Bass</span></h1>
   <p class="tag">Senior Software Engineer</p>
-  <div class="foot"><span>lawmbass.github.io</span><span class="mark">LB</span></div>
+  <div class="foot"><span>lawmbass.com</span><span class="mark">LB</span></div>
 </div></body></html>`
 
 const browser = await pw.chromium.launch({ channel: 'chrome' }).catch(() => pw.chromium.launch())
