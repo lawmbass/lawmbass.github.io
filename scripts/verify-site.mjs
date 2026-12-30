@@ -1,5 +1,5 @@
 // Verify a deployed (or locally previewed) build of the portfolio.
-// Usage: BASE=https://lawmbass.github.io/ SHOTS=live-v2 node scripts/verify-site.mjs
+// Usage: BASE=https://lawmbass.com/ SHOTS=live-v2 node scripts/verify-site.mjs
 import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 let pw
@@ -68,8 +68,8 @@ const expect = {
 }
 check('meta description', meta('name', 'description') === expect.description)
 check('og:description + twitter:description', meta('property', 'og:description') === expect.ogdesc && meta('name', 'twitter:description') === expect.ogdesc)
-check('og:url + canonical', meta('property', 'og:url') === 'https://lawmbass.github.io/' && html.includes('<link rel="canonical" href="https://lawmbass.github.io/"'))
-check('og:image + twitter:image', meta('property', 'og:image') === 'https://lawmbass.github.io/og-image.png' && meta('name', 'twitter:image') === 'https://lawmbass.github.io/og-image.png')
+check('og:url + canonical', meta('property', 'og:url') === 'https://lawmbass.com/' && html.includes('<link rel="canonical" href="https://lawmbass.com/"'))
+check('og:image + twitter:image', meta('property', 'og:image') === 'https://lawmbass.com/og-image.png' && meta('name', 'twitter:image') === 'https://lawmbass.com/og-image.png')
 check('twitter:card summary_large_image', meta('name', 'twitter:card') === 'summary_large_image')
 check('og:title', meta('property', 'og:title') === 'Lawrence M. Bass — Senior Software Engineer')
 // Assets
